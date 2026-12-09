@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efefe9"><meta name="description" content="许政的个人简历：Agent 开发、LLM 应用与工具链工程。"><title>许政 · 个人简历</title><link
+<html lang="zh-CN" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efefe9"><meta name="description" content="许政的个人简历：Agent 开发、LLM 应用与工具链工程。"><title>许政 · 个人简历</title><script src="/resume-theme.js"></script><link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B4C86'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23FAFAF8' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FAFAF8' stroke-width='1.1' stroke-opacity='.55'/%3E%3C/svg%3E"
     /><style>@charset "UTF-8";
@@ -358,8 +358,39 @@ body[data-editing="true"] [data-edit]:focus { outline:2px solid #53734b; backgro
   .resume-view { margin:0; max-width:none; }
   .resume-download { display:none; }
 }
+</style><style>
+.resume-theme-control { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:0 12px 12px; color:var(--muted); font-size:13px; }
+.resume-theme-control select { min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:5px; background:var(--paper); color:var(--ink); font:inherit; }
+.resume-theme-control select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media screen and (max-width:880px) {
+  .resume-theme-control { padding:8px 21px; }
+}
+@media screen {
+  html.dark {
+    color-scheme:dark;
+    --ink:#e7e6e1; --muted:#acb2a9; --line:#383d38;
+    --workspace:#101013; --paper:#191c1a;
+    --experience-ink:#a3c5ac; --experience-tint:#26382c;
+    --research-ink:#a8c8e0; --research-tint:#263644;
+    --project-ink:#d8bd96; --project-tint:#3c3226;
+    --community-ink:#c7b7dc; --community-tint:#342d40;
+  }
+  html.dark body[data-accent="forest"] { --accent:#a3c5ac; --accent-tint:#26382c; }
+  html.dark .resume { box-shadow:0 10px 40px #0003,0 0 0 1px var(--line); }
+  html.dark .header-note,html.dark .contact-row,html.dark .profile-copy,
+  html.dark .project-context,html.dark .evidence-link,html.dark .skill-group p,
+  html.dark .education p,html.dark .contact-list dd { color:var(--muted); }
+  html.dark .entry + .entry,html.dark .contact-row > :not(:first-child),
+  html.dark body[data-accent="forest"] .evidence-link { border-color:var(--line); }
+  html.dark .body-highlight,html.dark .header-note strong { background:#504525; }
+  html.dark .button--primary { color:var(--paper); }
+  html.dark .button--primary:hover { background:#c6d5ca; }
+}
+@media print {
+  .resume-theme-control { display:none; }
+}
 </style></head>
-<body data-accent="forest"><main class="resume-view"><article class="resume" id="resume" aria-label="许政的个人简历"><header class="resume-header"><div class="identity"><p data-edit="求职方向" class="resume-position">Agent 开发 / LLM 应用 / 工具链工程</p><h2 data-edit="姓名" class="resume-name"><strong>许政</strong></h2></div><div class="header-note"><span class="small-rule" aria-hidden="true"></span><p data-edit="实习安排"><strong>一周内到岗，一周到岗 5 天以上
+<body data-accent="forest"><main class="resume-view"><div class="resume-theme-control js-only"><label for="resume-theme">主题</label><select id="resume-theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div><article class="resume" id="resume" aria-label="许政的个人简历"><header class="resume-header"><div class="identity"><p data-edit="求职方向" class="resume-position">Agent 开发 / LLM 应用 / 工具链工程</p><h2 data-edit="姓名" class="resume-name"><strong>许政</strong></h2></div><div class="header-note"><span class="small-rule" aria-hidden="true"></span><p data-edit="实习安排"><strong>一周内到岗，一周到岗 5 天以上
 可实习 4 个月</strong></p></div></header><address class="contact-row"><span class="contact-item"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z"/></svg><span data-edit="联系电话">192-6431-9025</span></span><a class="contact-item" href="mailto:sunday.xu@ttcadvisory.com"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-edit="电子邮箱">sunday.xu@ttcadvisory.com</span></a><a class="contact-item" href="https://github.com/returnSGD"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD</span></a><a class="contact-item" href="https://returnsgd.pages.dev"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>returnsgd.pages.dev</span></a></address>
 <section class="resume-section education-section" aria-labelledby="education-title"><div class="section-heading"><h3 id="education-title">教育背景</h3></div><div class="education-line"><div><h4 data-edit="学校与专业">济南大学 · 数据科学与大数据技术（本科）</h4><p data-edit="在读年级">大三在读</p></div><time data-edit="教育时间">2024.09 - 2028.06</time></div></section>
 <section class="resume-section" aria-labelledby="experience-title"><div class="section-heading"><h3 id="experience-title">实习与研究经历</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="提效agent应用开发名称">提效agent应用开发</h4></td><td class="entry-title entry-context"><strong data-edit="提效agent应用开发背景" class="entry-meta">北京才多对信息技术有限公司（TTC）</strong></td><td class="entry-date"><time data-edit="提效agent应用开发时间">2026.09 - 至今</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="提效agent应用开发：用印 Agent · 规划设计"><strong>用印 Agent · 规划设计：</strong>梳理飞书人事取数、文档生成、法大大签章与台账流程，划分模型语义判断与代码约束；以主体注册表统一 <strong><mark class="body-highlight">25 个公司主体校验</mark></strong>与选章规则，落章前展示预览、明确确认，配合<strong><mark class="body-highlight">四层防重</mark></strong>控制写操作。</li><li data-edit="提效agent应用开发：用印 Agent · 开发落地"><strong>用印 Agent · 开发落地：</strong>串联机器人、审批和签章 API，支持 7 类证明生成、已有文件盖章、审批补盖与证照水印；将落款识别与定位接入工具链，处理 DOCX/PDF 转换和模板差异，保留失败台账及人工复核入口。</li><li data-edit="提效agent应用开发：用印 Agent · 维护交付"><strong>用印 Agent · 维护交付：</strong>建设环境自检、分层回归及发布核验，持续排查转换并发、环境差异和重启恢复；新增<strong><mark class="body-highlight">持久化补偿队列</mark></strong>、退避停放、扫描心跳与告警，按台账幂等重入，部署前备份并保留回退路径。</li><li data-edit="提效agent应用开发：MaiCare · 需求与架构"><strong>MaiCare · 需求与架构：</strong>从会议纪要与试点需求拆解入职任务、完成依据、HR 跟进和提醒，逐步扩展为员工关怀门户；设计<strong>三企业身份映射与租户隔离</strong>，区分正式员工、实习生及办公地点规则，避免同名身份与跨企业数据混用。</li><li data-edit="提效agent应用开发：MaiCare · 开发落地"><strong>MaiCare · 开发落地：</strong>开发飞书机器人、OAuth 员工门户、任务进度与 HR 跟进能力，接入人事同步、关怀群和卡片提醒；结合 DeepSeek 实现<strong>带来源检索</strong>，按企业、角色及地区过滤资料，支持<strong><mark class="body-highlight">无依据拒答</mark></strong>及权限变更后的授权刷新。</li><li data-edit="提效agent应用开发：MaiCare · 上线维护"><strong>MaiCare · 上线维护：</strong>完成历史身份迁移演练、独立服务部署与发布备份，回退保留新增业务记录；针对漏事件补充状态核对、<strong><mark class="body-highlight">Outbox 与幂等恢复</mark></strong>，覆盖重启、晚到与建群队列失败，78 项回归通过，并核验跨租户自然入职建群链路。</li><li data-edit="提效agent应用开发：入职课程自动配置 · 专利成果"><strong>入职课程自动配置 · 专利成果：</strong>定期分页读取成员并校验快照完整性，以差分识别新增与移出账号，按用工类型、入职日期匹配课程；投递失败复用分配记录重发，移出账号核查离职或临时停用并保留学习历史。<strong>国内发明专利申请初稿已进入技术审核</strong>。</li><li data-edit="提效agent应用开发：MAIpaper · 工具链"><strong>MAIpaper · 工具链：</strong>基于<strong>固定 Git 提交</strong>提取代码证据，串联专利/软著候选、补证、草稿、<strong>独立审查与版本化送审包</strong>；Windows、CLI 与飞书复用案卷函数，以目录锁、哈希及修订记录保证并发控制和材料追溯。</li><li data-edit="提效agent应用开发：用印优化与验证"><strong>用印优化与验证：</strong><strong><mark class="body-highlight">首响 59.6s → 3.1s</mark></strong>、<strong><mark class="body-highlight">花名册加载 47.2s → 45ms</mark></strong>；LLM 工具循环最多 6 轮，审批 watcher 每 5 分钟扫描；回归集规则 + AI 15/15。LibreOffice 并发冲突 50% → 100%。</li></ul></div><div class="entry" data-tone="research"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="大模型智能体安全与 AI 辅助学术评审研究名称">大模型智能体安全与 AI 辅助学术评审研究</h4></td><td class="entry-title entry-context"><strong data-edit="大模型智能体安全与 AI 辅助学术评审研究背景" class="entry-meta">MAIS 多模态人工智能系统全国重点实验室</strong></td><td class="entry-date"><time data-edit="大模型智能体安全与 AI 辅助学术评审研究时间">2026.07 - 至今</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：项目概述"><strong>项目概述：</strong>围绕 LLM Agent 安全与 AI 辅助学术评审两条线，独立承担文献调研、基准评测与研究思路探索，全程参与组会与科研全流程。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：Agent 能力 Benchmark"><strong>Agent 能力 Benchmark：</strong>调研 Qwen3、Llama3.1 等技术报告，聚合主流 Agent 评测数据集，编写<strong>可配置测评脚本</strong>并产出评估结果；同步梳理提示注入、记忆投毒、后门攻击与表征转向等攻防路线。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：文献体系化调研"><strong>文献体系化调研：</strong>精读 AI 论文评审方向 <strong>24 篇顶会论文</strong>，逐篇提取数据集与 Baseline，构建领域知识图谱，并联网核验 <strong>14 个公开数据集</strong>的真实结构与发布状态。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：研究思路提出"><strong>研究思路提出：</strong>提出“错位评审辅助（Expertise-Mismatch Review Assistance）”方向：面向专业背景与论文主题错位的评审人，基于<strong><mark class="body-highlight">能力缺口检测</mark></strong>生成画像驱动的领域上下文补课包。</li></ul></div></section>
