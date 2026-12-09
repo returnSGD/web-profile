@@ -145,6 +145,7 @@ export interface Ui {
   researchIntro: string
   researchRows: { build: string; study: string; care: string }
   swipeHint: string
+  resumeLink: string
   headings: {
     about: string
     experience: string
@@ -633,6 +634,7 @@ export const en: Content = {
       'Rather than listing skills, let me be concrete: what I\'m building, what I\'m studying, and the question I actually care about.',
     researchRows: { build: 'Building', study: 'Studying', care: 'Care about' },
     swipeHint: 'Scroll to view',
+    resumeLink: 'View my résumé',
     headings: {
       about: 'About',
       experience: 'Experience',
@@ -1138,6 +1140,7 @@ export const zh: Content = {
     researchIntro: '与其罗列技能，不如说清楚：我在做什么、在读什么、以及真正在意哪个问题。',
     researchRows: { build: '在做', study: '在读', care: '在意' },
     swipeHint: '可横向滑动',
+    resumeLink: '查看我的简历',
     headings: {
       about: '关于',
       experience: '经历',
