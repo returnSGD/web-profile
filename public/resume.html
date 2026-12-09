@@ -345,136 +345,25 @@ body[data-editing="true"] [data-edit]:focus { outline:2px solid #53734b; backgro
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
 }
+</style><style>
+/* The web version flows continuously; the downloadable PDF retains its pagination. */
+.resume-view { max-width:210mm; margin:24px auto; }
+.resume-view .resume { width:100%; min-height:0; }
+.resume-download { display:flex; justify-content:center; padding:28px 16px; }
+@media screen and (max-width:880px) {
+  .resume-view { margin:0 auto; }
+  .resume-view .resume { box-shadow:none; }
+}
+@media print {
+  .resume-view { margin:0; max-width:none; }
+  .resume-download { display:none; }
+}
 </style></head>
-<body data-accent="forest"><header class="workspace-header"><a class="workspace-brand" href="#resume" aria-label="跳转到简历"><span class="brand-mark" aria-hidden="true">r<span>.</span></span><span>纸上见<small>许政的个人简历</small></span></a><div class="toolbar" aria-label="简历操作"><a class="button button--quiet" href="/">返回主页</a><a class="button button--primary" href="/resume/resume-20261209.pdf" download="许政-简历-20261209.pdf">下载简历 PDF</a><div class="theme-controls js-only" role="group" aria-label="简历强调色"><button type="button" data-theme="clay" aria-pressed="false"><i class="swatch swatch--clay" aria-hidden="true"></i>陶土</button><button type="button" data-theme="forest" aria-pressed="true"><i class="swatch swatch--forest" aria-hidden="true"></i>青绿</button></div><button type="button" class="button button--quiet js-only" id="edit-toggle" aria-pressed="false">编辑本页</button><button type="button" class="button button--primary js-only" id="print-resume">打印 / 存为 PDF</button></div></header>
-<main class="workspace"><div class="workspace-intro"><div><p class="intro-label">个人简历 <span>原稿内容重排</span></p><h1>把经历，整理成清楚的表达。</h1><p>正文宋体、标题黑体，西文与数字 Times New Roman。已合并用印、MAIpaper 与 MaiCare 三项实习项目。</p></div><div class="paper-spec"><strong>A4</strong><span>两页排版<br>可编辑 / 可打印</span></div></div>
-<div class="workspace-grid"><div class="paper-stage">
-<article class="resume" id="resume" aria-label="许政的个人简历，第一页"><header class="resume-header"><div class="identity"><p data-edit="求职方向" class="resume-position">Agent 开发 / LLM 应用 / 工具链工程</p><h2 data-edit="姓名" class="resume-name"><strong>许政</strong></h2></div><div class="header-note"><span class="small-rule" aria-hidden="true"></span><p data-edit="实习安排"><strong>一周内到岗，一周到岗 5 天以上
+<body data-accent="forest"><main class="resume-view"><article class="resume" id="resume" aria-label="许政的个人简历"><header class="resume-header"><div class="identity"><p data-edit="求职方向" class="resume-position">Agent 开发 / LLM 应用 / 工具链工程</p><h2 data-edit="姓名" class="resume-name"><strong>许政</strong></h2></div><div class="header-note"><span class="small-rule" aria-hidden="true"></span><p data-edit="实习安排"><strong>一周内到岗，一周到岗 5 天以上
 可实习 4 个月</strong></p></div></header><address class="contact-row"><span class="contact-item"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z"/></svg><span data-edit="联系电话">192-6431-9025</span></span><a class="contact-item" href="mailto:sunday.xu@ttcadvisory.com"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-edit="电子邮箱">sunday.xu@ttcadvisory.com</span></a><a class="contact-item" href="https://github.com/returnSGD"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD</span></a><a class="contact-item" href="https://returnsgd.pages.dev"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>returnsgd.pages.dev</span></a></address>
 <section class="resume-section education-section" aria-labelledby="education-title"><div class="section-heading"><h3 id="education-title">教育背景</h3></div><div class="education-line"><div><h4 data-edit="学校与专业">济南大学 · 数据科学与大数据技术（本科）</h4><p data-edit="在读年级">大三在读</p></div><time data-edit="教育时间">2024.09 - 2028.06</time></div></section>
 <section class="resume-section" aria-labelledby="experience-title"><div class="section-heading"><h3 id="experience-title">实习与研究经历</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="提效agent应用开发名称">提效agent应用开发</h4></td><td class="entry-title entry-context"><strong data-edit="提效agent应用开发背景" class="entry-meta">北京才多对信息技术有限公司（TTC）</strong></td><td class="entry-date"><time data-edit="提效agent应用开发时间">2026.09 - 至今</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="提效agent应用开发：用印 Agent · 规划设计"><strong>用印 Agent · 规划设计：</strong>梳理飞书人事取数、文档生成、法大大签章与台账流程，划分模型语义判断与代码约束；以主体注册表统一 <strong><mark class="body-highlight">25 个公司主体校验</mark></strong>与选章规则，落章前展示预览、明确确认，配合<strong><mark class="body-highlight">四层防重</mark></strong>控制写操作。</li><li data-edit="提效agent应用开发：用印 Agent · 开发落地"><strong>用印 Agent · 开发落地：</strong>串联机器人、审批和签章 API，支持 7 类证明生成、已有文件盖章、审批补盖与证照水印；将落款识别与定位接入工具链，处理 DOCX/PDF 转换和模板差异，保留失败台账及人工复核入口。</li><li data-edit="提效agent应用开发：用印 Agent · 维护交付"><strong>用印 Agent · 维护交付：</strong>建设环境自检、分层回归及发布核验，持续排查转换并发、环境差异和重启恢复；新增<strong><mark class="body-highlight">持久化补偿队列</mark></strong>、退避停放、扫描心跳与告警，按台账幂等重入，部署前备份并保留回退路径。</li><li data-edit="提效agent应用开发：MaiCare · 需求与架构"><strong>MaiCare · 需求与架构：</strong>从会议纪要与试点需求拆解入职任务、完成依据、HR 跟进和提醒，逐步扩展为员工关怀门户；设计<strong>三企业身份映射与租户隔离</strong>，区分正式员工、实习生及办公地点规则，避免同名身份与跨企业数据混用。</li><li data-edit="提效agent应用开发：MaiCare · 开发落地"><strong>MaiCare · 开发落地：</strong>开发飞书机器人、OAuth 员工门户、任务进度与 HR 跟进能力，接入人事同步、关怀群和卡片提醒；结合 DeepSeek 实现<strong>带来源检索</strong>，按企业、角色及地区过滤资料，支持<strong><mark class="body-highlight">无依据拒答</mark></strong>及权限变更后的授权刷新。</li><li data-edit="提效agent应用开发：MaiCare · 上线维护"><strong>MaiCare · 上线维护：</strong>完成历史身份迁移演练、独立服务部署与发布备份，回退保留新增业务记录；针对漏事件补充状态核对、<strong><mark class="body-highlight">Outbox 与幂等恢复</mark></strong>，覆盖重启、晚到与建群队列失败，78 项回归通过，并核验跨租户自然入职建群链路。</li><li data-edit="提效agent应用开发：入职课程自动配置 · 专利成果"><strong>入职课程自动配置 · 专利成果：</strong>定期分页读取成员并校验快照完整性，以差分识别新增与移出账号，按用工类型、入职日期匹配课程；投递失败复用分配记录重发，移出账号核查离职或临时停用并保留学习历史。<strong>国内发明专利申请初稿已进入技术审核</strong>。</li><li data-edit="提效agent应用开发：MAIpaper · 工具链"><strong>MAIpaper · 工具链：</strong>基于<strong>固定 Git 提交</strong>提取代码证据，串联专利/软著候选、补证、草稿、<strong>独立审查与版本化送审包</strong>；Windows、CLI 与飞书复用案卷函数，以目录锁、哈希及修订记录保证并发控制和材料追溯。</li><li data-edit="提效agent应用开发：用印优化与验证"><strong>用印优化与验证：</strong><strong><mark class="body-highlight">首响 59.6s → 3.1s</mark></strong>、<strong><mark class="body-highlight">花名册加载 47.2s → 45ms</mark></strong>；LLM 工具循环最多 6 轮，审批 watcher 每 5 分钟扫描；回归集规则 + AI 15/15。LibreOffice 并发冲突 50% → 100%。</li></ul></div><div class="entry" data-tone="research"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="大模型智能体安全与 AI 辅助学术评审研究名称">大模型智能体安全与 AI 辅助学术评审研究</h4></td><td class="entry-title entry-context"><strong data-edit="大模型智能体安全与 AI 辅助学术评审研究背景" class="entry-meta">MAIS 多模态人工智能系统全国重点实验室</strong></td><td class="entry-date"><time data-edit="大模型智能体安全与 AI 辅助学术评审研究时间">2026.07 - 至今</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：项目概述"><strong>项目概述：</strong>围绕 LLM Agent 安全与 AI 辅助学术评审两条线，独立承担文献调研、基准评测与研究思路探索，全程参与组会与科研全流程。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：Agent 能力 Benchmark"><strong>Agent 能力 Benchmark：</strong>调研 Qwen3、Llama3.1 等技术报告，聚合主流 Agent 评测数据集，编写<strong>可配置测评脚本</strong>并产出评估结果；同步梳理提示注入、记忆投毒、后门攻击与表征转向等攻防路线。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：文献体系化调研"><strong>文献体系化调研：</strong>精读 AI 论文评审方向 <strong>24 篇顶会论文</strong>，逐篇提取数据集与 Baseline，构建领域知识图谱，并联网核验 <strong>14 个公开数据集</strong>的真实结构与发布状态。</li><li data-edit="大模型智能体安全与 AI 辅助学术评审研究：研究思路提出"><strong>研究思路提出：</strong>提出“错位评审辅助（Expertise-Mismatch Review Assistance）”方向：面向专业背景与论文主题错位的评审人，基于<strong><mark class="body-highlight">能力缺口检测</mark></strong>生成画像驱动的领域上下文补课包。</li></ul></div></section>
-<section class="resume-section" aria-labelledby="opensource-title"><div class="section-heading"><h3 id="opensource-title">社区贡献（开源）</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/HKUDS/LightRAG/pull/3269"><h4 data-edit="LightRAG · NDJSON 流式解析重构名称">LightRAG · NDJSON 流式解析重构</h4></a></td><td class="entry-title entry-context"><strong data-edit="LightRAG · NDJSON 流式解析重构背景" class="entry-meta">4.1万+ Star · 已合并</strong></td><td class="entry-date"><time data-edit="LightRAG · NDJSON 流式解析重构时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="LightRAG · NDJSON 流式解析重构：重构与兼容"><strong>重构与兼容：</strong>统一普通请求与令牌重试的 <strong>NDJSON 流读取器</strong>，消除三处重复解析；将重试流读取移出认证处理块，集中分类错误，修复<strong>流读取错误被误判为认证失败</strong>与错误登录跳转。</li><li data-edit="LightRAG · NDJSON 流式解析重构：质量保障"><strong>质量保障：</strong>后端提取流生成器工厂，保持 JSON / NDJSON 接口兼容；<strong><mark class="body-highlight">新增 973 行测试</mark></strong>（TS 515 + Python 458），覆盖多字节跨块、截断 JSON、HTTP 错误码与 401 重试；<strong>删除 290 行冗余</strong>后合入。</li></ul></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/n8n-io/n8n/pull/32431"><h4 data-edit="n8n · Form Trigger 回归修复名称">n8n · Form Trigger 回归修复</h4></a></td><td class="entry-title entry-context"><strong data-edit="n8n · Form Trigger 回归修复背景" class="entry-meta">21万+ Star · 修复已合入</strong></td><td class="entry-date"><time data-edit="n8n · Form Trigger 回归修复时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="n8n · Form Trigger 回归修复：根因与修复"><strong>根因与修复：</strong>定位 v2.24.0 Form Trigger 旧工作流缺少参数时，<strong>取参异常使空值兜底失效</strong>；在三处共享调用中传入默认值，恢复旧表单兼容性。</li><li data-edit="n8n · Form Trigger 回归修复：协作交付"><strong>协作交付：</strong>修复由维护者<strong>保留作者身份</strong>纳入 #32627，补充格式修正与回归测试后合并。</li></ul></div></section><footer class="resume-footer"><span><strong class="person-name">许政</strong> · Agent 开发 / LLM 应用 / 工具链工程</span><span>01 / 02</span></footer></article>
-<article class="resume resume--continued" id="resume-page2" aria-label="许政的个人简历，第二页"><header class="continuation-header"><span><strong>许政</strong></span><p>开源贡献、项目实践与专业能力</p><a class="repo-link" href="https://github.com/returnSGD"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD</span></a></header><section class="resume-section" aria-labelledby="opensource-continued-title"><div class="section-heading"><h3 id="opensource-continued-title">社区贡献（开源）· 续</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/tensortrade-org/tensortrade/pull/499"><h4 data-edit="TensorTrade · 做空交易链路扩展名称">TensorTrade · 做空交易链路扩展</h4></a></td><td class="entry-title entry-context"><strong data-edit="TensorTrade · 做空交易链路扩展背景" class="entry-meta">7千+ Star · PR 待合并</strong></td><td class="entry-date"><time data-edit="TensorTrade · 做空交易链路扩展时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="TensorTrade · 做空交易链路扩展：领域建模"><strong>领域建模：</strong>扩展 OMS 的 <strong>SHORT / COVER</strong> 方向与 Wallet 负持仓，串联订单创建、限价执行、风控退出及 Action Schemes，默认保持多头行为。</li><li data-edit="TensorTrade · 做空交易链路扩展：验证范围"><strong>验证范围：</strong><strong><mark class="body-highlight">23 个专项测试</mark></strong>覆盖做空—回补、限价边界与账户一致性；原有 <strong>120 个 OMS 单测零回归</strong>，14 文件净增 1,161 行以上。</li></ul></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="AI_HR_Project / WeMD名称">AI_HR_Project / WeMD</h4></td><td class="entry-title entry-context"><strong data-edit="AI_HR_Project / WeMD背景" class="entry-meta">开源贡献 · 已合并</strong></td><td class="entry-date"><time data-edit="AI_HR_Project / WeMD时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="AI_HR_Project / WeMD：AI_HR_Project"><strong>AI_HR_Project：</strong>实现“硬条件筛选 → LLM 评分 → 排序”，新增 <strong>Batch Match API</strong> 与管理页；统一 Anthropic Messages API，修复样式污染与双入口分流。</li><li data-edit="AI_HR_Project / WeMD：WeMD"><strong>WeMD：</strong>移除表格硬编码字号，使其遵循主题 CSS，最小修复合入上游。</li></ul></div></section>
+<section class="resume-section" aria-labelledby="opensource-title"><div class="section-heading"><h3 id="opensource-title">社区贡献（开源）</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/HKUDS/LightRAG/pull/3269"><h4 data-edit="LightRAG · NDJSON 流式解析重构名称">LightRAG · NDJSON 流式解析重构</h4></a></td><td class="entry-title entry-context"><strong data-edit="LightRAG · NDJSON 流式解析重构背景" class="entry-meta">4.1万+ Star · 已合并</strong></td><td class="entry-date"><time data-edit="LightRAG · NDJSON 流式解析重构时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="LightRAG · NDJSON 流式解析重构：重构与兼容"><strong>重构与兼容：</strong>统一普通请求与令牌重试的 <strong>NDJSON 流读取器</strong>，消除三处重复解析；将重试流读取移出认证处理块，集中分类错误，修复<strong>流读取错误被误判为认证失败</strong>与错误登录跳转。</li><li data-edit="LightRAG · NDJSON 流式解析重构：质量保障"><strong>质量保障：</strong>后端提取流生成器工厂，保持 JSON / NDJSON 接口兼容；<strong><mark class="body-highlight">新增 973 行测试</mark></strong>（TS 515 + Python 458），覆盖多字节跨块、截断 JSON、HTTP 错误码与 401 重试；<strong>删除 290 行冗余</strong>后合入。</li></ul></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/n8n-io/n8n/pull/32431"><h4 data-edit="n8n · Form Trigger 回归修复名称">n8n · Form Trigger 回归修复</h4></a></td><td class="entry-title entry-context"><strong data-edit="n8n · Form Trigger 回归修复背景" class="entry-meta">21万+ Star · 修复已合入</strong></td><td class="entry-date"><time data-edit="n8n · Form Trigger 回归修复时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="n8n · Form Trigger 回归修复：根因与修复"><strong>根因与修复：</strong>定位 v2.24.0 Form Trigger 旧工作流缺少参数时，<strong>取参异常使空值兜底失效</strong>；在三处共享调用中传入默认值，恢复旧表单兼容性。</li><li data-edit="n8n · Form Trigger 回归修复：协作交付"><strong>协作交付：</strong>修复由维护者<strong>保留作者身份</strong>纳入 #32627，补充格式修正与回归测试后合并。</li></ul></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><a href="https://github.com/tensortrade-org/tensortrade/pull/499"><h4 data-edit="TensorTrade · 做空交易链路扩展名称">TensorTrade · 做空交易链路扩展</h4></a></td><td class="entry-title entry-context"><strong data-edit="TensorTrade · 做空交易链路扩展背景" class="entry-meta">7千+ Star · PR 待合并</strong></td><td class="entry-date"><time data-edit="TensorTrade · 做空交易链路扩展时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="TensorTrade · 做空交易链路扩展：领域建模"><strong>领域建模：</strong>扩展 OMS 的 <strong>SHORT / COVER</strong> 方向与 Wallet 负持仓，串联订单创建、限价执行、风控退出及 Action Schemes，默认保持多头行为。</li><li data-edit="TensorTrade · 做空交易链路扩展：验证范围"><strong>验证范围：</strong><strong><mark class="body-highlight">23 个专项测试</mark></strong>覆盖做空—回补、限价边界与账户一致性；原有 <strong>120 个 OMS 单测零回归</strong>，14 文件净增 1,161 行以上。</li></ul></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="AI_HR_Project / WeMD名称">AI_HR_Project / WeMD</h4></td><td class="entry-title entry-context"><strong data-edit="AI_HR_Project / WeMD背景" class="entry-meta">开源贡献 · 已合并</strong></td><td class="entry-date"><time data-edit="AI_HR_Project / WeMD时间">2026.06</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="AI_HR_Project / WeMD：AI_HR_Project"><strong>AI_HR_Project：</strong>实现“硬条件筛选 → LLM 评分 → 排序”，新增 <strong>Batch Match API</strong> 与管理页；统一 Anthropic Messages API，修复样式污染与双入口分流。</li><li data-edit="AI_HR_Project / WeMD：WeMD"><strong>WeMD：</strong>移除表格硬编码字号，使其遵循主题 CSS，最小修复合入上游。</li></ul></div></section>
 <section class="resume-section" aria-labelledby="projects-title"><div class="section-heading"><h3 id="projects-title">项目经历</h3></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="《猫语心声》AI 决策控制与语言系统名称">《猫语心声》AI 决策控制与语言系统</h4></td><td class="entry-title entry-context"><strong data-edit="《猫语心声》AI 决策控制与语言系统背景" class="entry-meta">腾讯游戏创作大赛</strong></td><td class="entry-date"><time data-edit="《猫语心声》AI 决策控制与语言系统时间">2026.04 - 2026.09</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="《猫语心声》AI 决策控制与语言系统：职责与方案"><strong>职责与方案：</strong>负责猫咪决策与语言生成：Transformer Encoder + FiLM，422 维状态输出 15 种意图，经 <strong>BC 预训练与 PPO 训练</strong>；自研<strong><mark class="body-highlight">轻量行为树引擎</mark></strong>执行原子动作。</li><li data-edit="《猫语心声》AI 决策控制与语言系统：语言与记忆"><strong>语言与记忆：</strong>本地 DeepSeek-R1-Distill-Qwen-1.5B（Q4_0 约 1GB）生成 20-30 字独白；性格过滤 + <strong><mark class="body-highlight">双层记忆</mark></strong>（工作 20 / 长期 500 / 向量检索），配合缓存与模板降级。</li></ul><p class="evidence-link"><a class="repo-link" href="https://github.com/returnSGD/TGA2026/cat_control"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD/TGA2026/cat_control</span></a></p></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="arXiv 个性化检索 MCP 服务名称">arXiv 个性化检索 MCP 服务</h4></td><td class="entry-title entry-context"><strong data-edit="arXiv 个性化检索 MCP 服务背景" class="entry-meta">接入 DeepSeek</strong></td><td class="entry-date"><time data-edit="arXiv 个性化检索 MCP 服务时间">2026.04</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="arXiv 个性化检索 MCP 服务：核心链路"><strong>核心链路：</strong>封装“中文输入 → 英文检索 → 语义重排 → 中文摘要” <strong><mark class="body-highlight">MCP 工具</mark></strong>；DeepSeek 翻译、arXiv API 检索，bge-reranker-v2-m3 重排，FastAPI + fastapi-mcp 提供 REST / SSE 接入。</li></ul><p class="evidence-link"><a class="repo-link" href="https://github.com/returnSGD/arxiv_MCP"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD/arxiv_MCP</span></a></p></div><div class="entry"><table class="entry-heading" role="presentation"><colgroup><col class="entry-col-title"><col class="entry-col-context"><col class="entry-col-date"></colgroup><tbody><tr><td class="entry-title entry-project"><h4 data-edit="Claude MD Editor名称">Claude MD Editor</h4></td><td class="entry-title entry-context"><strong data-edit="Claude MD Editor背景" class="entry-meta">独立开发</strong></td><td class="entry-date"><time data-edit="Claude MD Editor时间">2026.05</time></td></tr></tbody></table><ul class="entry-points"><li data-edit="Claude MD Editor：桌面工程"><strong>桌面工程：</strong>独立开发 Markdown 编辑器：<strong>CodeMirror 6</strong> + markdown-it 实时预览（KaTeX / Mermaid），内嵌 xterm.js + node-pty 的 <strong>Claude Code 终端</strong>；支持多标签、全局搜索、多格式导出与三平台打包。</li></ul><p class="evidence-link"><a class="repo-link" href="https://github.com/returnSGD/claude-md"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h13a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/><path d="M4 17h16M9 3v8l3-2 3 2V3"/></svg><span>github.com/returnSGD/claude-md</span></a></p></div></section>
 <section class="resume-section" aria-labelledby="skills-title"><div class="section-heading"><h3 id="skills-title">专业技能</h3></div><ul class="entry-points"><li data-edit="专业技能：大模型与 Agent"><strong>大模型与 Agent：</strong>LLM 应用、Agent 工具循环、工具调用 / MCP、RAG、Prompt 工程、Claude Code、飞书开放平台。</li><li data-edit="专业技能：工程与质量"><strong>工程与质量：</strong>Python、TypeScript、Node.js、SQL；FastAPI、NestJS、Electron + React；Git、Linux、Docker。</li><li data-edit="专业技能：机器学习"><strong>机器学习：</strong>PyTorch、Transformers、BERT、LoRA 微调、XGBoost、scikit-learn。</li><li data-edit="专业技能：算法基础"><strong>算法基础：</strong>推荐系统、序列建模、强化学习（PPO / POMDP）、评测设计。</li><li data-edit="专业技能：协作与交付"><strong>协作与交付：</strong>PR Review、Issue Triage、测试与文档沉淀、零回归交付。</li></ul></section>
-<section class="resume-section" aria-labelledby="evaluation-title"><div class="section-heading"><h3 id="evaluation-title">自我评价</h3></div><p data-edit="自我评价1" class="evaluation-copy">聚焦 LLM Agent 应用研发与工程可靠性，关注模型能力在真实业务流程中的可控落地。擅长划分模型判断与代码约束的职责边界：将意图理解等语义任务交由模型处理，将主体校验、权限控制、防重与异常处理落实为可验证的程序逻辑，并为不确定场景保留人工复核入口。</p><p data-edit="自我评价2" class="evaluation-copy">具备企业应用开发、开源协作与科研评测经历，持续关注 Agent 工具链、能力评测及安全机制，探索如何将任务完成度转化为可回归的工程指标。</p></section><footer class="resume-footer"><span><strong class="person-name">许政</strong> · Agent 开发 / LLM 应用 / 工具链工程</span><span>更新于 2026.12.09 · 02 / 02</span></footer></article>
-</div><aside class="studio-notes" aria-label="简历排版说明"><div class="note-heading"><span class="note-line" aria-hidden="true"></span><h2>从经历，到表达。</h2></div><p class="notes-intro">结合原简历与三个实习项目资料，保留两页内容；用清楚的层级展示 Agent 应用与工程交付。</p><ol class="design-notes"><li><strong>字体分工</strong><p>中文正文使用宋体，二、三级标题使用黑体；英文、数字和技术名使用 Times New Roman。</p></li><li><strong>内容保真</strong><p>经历与数据按已核对资料整理，保留事实边界，整理标点与换行。</p></li><li><strong>页面连续</strong><p>第一页展示教育、实习与开源贡献，第二页展示项目实践与专业能力。</p></li></ol><div class="page-status" id="page-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><p id="page-status-text">版式目标：两页 A4</p></div><p class="edit-hint" id="edit-hint">可以修改 HTML 中的内容，再用浏览器打印菜单导出 PDF。</p><a class="sample-download" href="/resume/resume-20261209.pdf" download="许政-简历-20261209.pdf">下载当前排版 PDF <span aria-hidden="true">↗</span></a><details class="print-guide"><summary>编辑与打印说明</summary><p>页面编辑仅在当前窗口保留。导出时选择 A4、100% 比例，关闭页眉页脚，开启背景图形；编辑后核对两页边界。</p><p>下载链接提供最近一次导出的版本。保存当前页面改动，请使用打印功能。</p></details></aside></div><footer class="workspace-footer"><p>中文宋体 / 西文与数字 Times New Roman</p><span>HTML 与 PDF 共用内容和排版。</span></footer></main><script>(() => {
-  'use strict';
-  document.documentElement.classList.remove('no-js');
-  const pages = [...document.querySelectorAll('.resume')];
-  if (!pages.length) throw new Error('页面缺少简历内容。');
-  const editToggle = document.querySelector('#edit-toggle');
-  const printButton = document.querySelector('#print-resume');
-  const status = document.querySelector('#page-status');
-  const statusText = document.querySelector('#page-status-text');
-  const hint = document.querySelector('#edit-hint');
-  const fields = [...document.querySelectorAll('[data-edit]')];
-  let measureFrame;
-  hint.textContent = '点击“编辑本页”可修改两页中的文字。修改仅在当前窗口保留，刷新会恢复文件内容；请及时导出 PDF。';
-  const fontsAvailable = () => document.fonts.check('12px "Times New Roman"') && document.fonts.check('12px "SimSun"') && document.fonts.check('700 12px "Resume Hei"') && document.fonts.check('12px "Resume Kai"');
-
-  function checkPageLength() {
-    const overflowingPages = pages.flatMap((page, index) => {
-    const probe = page.cloneNode(true);
-    probe.removeAttribute('id');
-    probe.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    probe.classList.add('print-probe');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.setAttribute('inert', '');
-    document.body.append(probe);
-    const height = probe.getBoundingClientRect().height;
-    probe.remove();
-    return height > 297 * 96 / 25.4 + 1 ? [index + 1] : [];
-    });
-    const overflow = overflowingPages.length > 0;
-    status.dataset.overflow = String(overflow);
-    statusText.textContent = overflow
-      ? `第 ${overflowingPages.join('、')} 页内容可能超出 A4，请在打印预览中核对分页。`
-      : `当前 ${pages.length} 页均在 A4 范围内，导出前仍请核对打印预览。`;
-  }
-  function scheduleMeasure() {
-    cancelAnimationFrame(measureFrame);
-    measureFrame = requestAnimationFrame(checkPageLength);
-  }
-  editToggle.addEventListener('click', () => {
-    const editing = editToggle.getAttribute('aria-pressed') !== 'true';
-    editToggle.setAttribute('aria-pressed', String(editing));
-    document.body.dataset.editing = String(editing);
-    editToggle.textContent = editing ? '完成编辑' : '编辑本页';
-    fields.forEach(field => {
-      field.contentEditable = editing ? 'plaintext-only' : 'false';
-      field.spellcheck = false;
-      if (editing) {
-        field.setAttribute('role', 'textbox');
-        field.setAttribute('aria-label', field.dataset.edit);
-      } else {
-        field.removeAttribute('role');
-        field.removeAttribute('aria-label');
-      }
-    });
-    hint.textContent = editing
-      ? '虚线内的文字均可修改。修改不会自动保存，刷新会恢复文件内容；导出前请核对两页边界。'
-      : '编辑已结束。点击“打印 / 存为 PDF”导出当前内容；修改未写入源文件，刷新会恢复原文。';
-    if (editing) fields.find(field => field.dataset.edit === '姓名').focus();
-    scheduleMeasure();
-  });
-  fields.forEach(field => {
-    field.addEventListener('input', () => {
-      if (field.dataset.edit === '姓名') document.title = `${field.textContent.trim() || '个人'} · 个人简历`;
-      scheduleMeasure();
-    });
-    field.addEventListener('paste', event => {
-      // Keep pasted material as text even in browsers with limited plaintext-only support.
-      event.preventDefault();
-      const text = event.clipboardData?.getData('text/plain');
-      if (text === undefined) {
-        hint.textContent = '浏览器无法读取粘贴内容，请直接输入文字。';
-        return;
-      }
-      const selection = window.getSelection();
-      if (!selection?.rangeCount) return;
-      const range = selection.getRangeAt(0);
-      if (!field.contains(range.commonAncestorContainer)) return;
-      range.deleteContents();
-      const node = document.createTextNode(text);
-      range.insertNode(node);
-      range.setStartAfter(node);
-      range.collapse(true);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      scheduleMeasure();
-    });
-  });
-  document.querySelectorAll('[data-theme]').forEach(button => button.addEventListener('click', () => {
-    document.body.dataset.accent = button.dataset.theme;
-    document.querySelectorAll('[data-theme]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  }));
-  printButton.addEventListener('click', async () => {
-    printButton.disabled = true;
-    let timeout;
-    try {
-      await Promise.race([
-        document.fonts.ready,
-        new Promise((resolve, reject) => { timeout = setTimeout(() => reject(new Error('字体加载超时')), 8000); })
-      ]);
-      if (!fontsAvailable()) throw new Error('本地字体未成功加载');
-      checkPageLength();
-      window.print();
-    } catch (error) {
-      statusText.textContent = '字体尚未准备完成，请稍后再试；也可使用浏览器的打印菜单。';
-      console.error('打印准备失败：', error);
-    } finally {
-      clearTimeout(timeout);
-      printButton.disabled = false;
-    }
-  });
-  window.addEventListener('resize', scheduleMeasure);
-  document.fonts.ready.then(() => {
-    if (fontsAvailable()) scheduleMeasure();
-    else statusText.textContent = '请确认 Windows 已安装宋体、黑体与 Times New Roman，再导出 PDF。';
-  }, error => {
-    statusText.textContent = '字体加载未完成，请检查本地字体文件后再导出。';
-    console.error('简历字体加载失败：', error);
-  });
-})();
-</script></body></html>
+<section class="resume-section" aria-labelledby="evaluation-title"><div class="section-heading"><h3 id="evaluation-title">自我评价</h3></div><p data-edit="自我评价1" class="evaluation-copy">聚焦 LLM Agent 应用研发与工程可靠性，关注模型能力在真实业务流程中的可控落地。擅长划分模型判断与代码约束的职责边界：将意图理解等语义任务交由模型处理，将主体校验、权限控制、防重与异常处理落实为可验证的程序逻辑，并为不确定场景保留人工复核入口。</p><p data-edit="自我评价2" class="evaluation-copy">具备企业应用开发、开源协作与科研评测经历，持续关注 Agent 工具链、能力评测及安全机制，探索如何将任务完成度转化为可回归的工程指标。</p></section></article><div class="resume-download"><a class="button button--primary" href="/resume/resume-20261209.pdf" download="许政-简历-20261209.pdf">下载简历 PDF</a></div></main></body></html>
