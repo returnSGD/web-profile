@@ -27,13 +27,12 @@ export default function App() {
         <Research />
         <Stack />
         <div className="mx-auto w-full max-w-[1180px] px-6 pb-8 sm:px-10 lg:px-16">
-          <a
-            href="/resume"
-            className="glass-control"
-          >
-            {t.ui.resumeLink}
-            <span aria-hidden="true">↗</span>
-          </a>
+          <span className="inspect-target">
+            <a href="/resume" className="inspect-control">
+              {t.ui.resumeLink}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </span>
         </div>
       </main>
       <Contact />

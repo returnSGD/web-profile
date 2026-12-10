@@ -1,0 +1,68 @@
+:root {
+  --inspect-text: #294775;
+  --inspect-surface: #f0f3f8;
+  --inspect-edge: #bdcadd;
+  --inspect-light: rgba(255, 255, 255, .92);
+  --inspect-shadow: rgba(35, 53, 80, .18);
+  --inspect-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23294775' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+@media screen {
+  .dark {
+    --inspect-text: #dce9ff;
+    --inspect-surface: #263143;
+    --inspect-edge: #576a85;
+    --inspect-light: rgba(188, 213, 255, .28);
+    --inspect-shadow: rgba(0, 0, 0, .4);
+    --inspect-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dce9ff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  }
+}
+
+/* The stationary target keeps pointer coordinates independent of the tilted face. */
+.inspect-target { display: inline-flex; }
+.inspect-control {
+  --inspect-x: 50%;
+  --inspect-y: 50%;
+  --inspect-rx: 0deg;
+  --inspect-ry: 0deg;
+  --inspect-glow: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 48px;
+  padding: 13px 26px;
+  border: 1px solid var(--inspect-edge);
+  border-radius: 16px;
+  background-color: var(--inspect-surface);
+  background-image: radial-gradient(ellipse at var(--inspect-x) var(--inspect-y), var(--inspect-glow), transparent 75%);
+  color: var(--inspect-text);
+  box-shadow: inset 0 1px 0 var(--inspect-light), 0 5px 12px -7px var(--inspect-shadow);
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: perspective(550px) rotateX(var(--inspect-rx)) rotateY(var(--inspect-ry));
+  transition: transform 300ms ease, box-shadow 250ms ease;
+}
+.inspect-target[data-inspecting] > .inspect-control {
+  --inspect-glow: var(--inspect-light);
+  box-shadow: inset 0 1px 0 var(--inspect-light), 0 12px 24px -10px var(--inspect-shadow);
+  transition: transform 80ms linear, box-shadow 250ms ease;
+}
+.inspect-control:active { transform: perspective(550px) rotateX(var(--inspect-rx)) rotateY(var(--inspect-ry)) scale(.97); }
+.inspect-control:focus-visible { outline: 2px solid var(--inspect-text); outline-offset: 4px; }
+.inspect-control--select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 11px 42px 11px 20px;
+  background-image: var(--inspect-chevron), radial-gradient(ellipse at var(--inspect-x) var(--inspect-y), var(--inspect-glow), transparent 75%);
+  background-repeat: no-repeat;
+  background-position: right 17px center, center;
+  background-size: 16px 16px, auto;
+}
+.inspect-control--select option { color: var(--inspect-text); background: var(--inspect-surface); }
+.inspect-control svg { width: 18px; height: 18px; flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .inspect-control, .inspect-target[data-inspecting] > .inspect-control { transition: none; transform: none; }
+}
