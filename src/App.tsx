@@ -29,7 +29,7 @@ export default function App() {
         <div className="mx-auto w-full max-w-[1180px] px-6 pb-8 sm:px-10 lg:px-16">
           <a
             href="/resume"
-            className="inline-flex min-h-11 items-center gap-4 rounded-full border border-accent/30 bg-accent-soft px-6 py-3 text-base text-accent transition-colors hover:border-accent hover:bg-accent hover:text-bg"
+            className="glass-control"
           >
             {t.ui.resumeLink}
             <span aria-hidden="true">↗</span>
