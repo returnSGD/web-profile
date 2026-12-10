@@ -34,6 +34,11 @@ export interface Project {
   /** What I personally built. */
   contributions: { label: string; text: string }[]
   stack: string[]
+  evidence?: {
+    caption: string
+    columns: [string, string]
+    rows: [string, string][]
+  }
   outcome?: string
   link?: string
   diagram: DiagramKind
@@ -146,6 +151,8 @@ export interface Ui {
   researchRows: { build: string; study: string; care: string }
   swipeHint: string
   resumeLink: string
+  projectLink: string
+  visitorUnavailable: string
   headings: {
     about: string
     experience: string
@@ -167,7 +174,7 @@ export interface Content {
     github: string
     githubHandle: string
   }
-  about: { meta: string[]; paragraphs: string[]; quote: { text: string; note: string; source: string } }
+  about: { meta: string[]; paragraphs: string[] }
   timeline: TimelineItem[]
   featuredProjects: Project[]
   secondaryProjects: Project[]
@@ -189,9 +196,9 @@ export const en: Content = {
   profile: {
     name: 'Zheng Xu',
     nameLatin: 'Zheng Xu',
-    focus: ['LLM Agents', 'Recommender Systems', 'Reinforcement Learning'],
+    focus: ['AI Applications', 'LLM Agents', 'Engineering Reliability'],
     thesis:
-      'I care about turning technology into useful, transferable things.',
+      'AI application developer focused on reliable agents in real business workflows.',
     github: 'https://github.com/returnSGD',
     githubHandle: 'returnSGD',
   },
@@ -203,15 +210,10 @@ export const en: Content = {
       'Beijing Caiduodui Information Technology Co., Ltd. (TTC) · HR Agent Intern',
     ],
     paragraphs: [
-      'I study Data Science & Big Data Technology at the University of Jinan. My work centers on a recurring question: how can systems make reliable decisions with incomplete observations, delayed feedback, or limited compute? I explore it through recommender systems, reinforcement learning, and LLM agents, and aim to turn what I learn into reusable tools and methods.',
+      'I study Data Science & Big Data Technology at the University of Jinan. I want to turn practical experience into reusable tools and methods: a streaming bug fix, for example, became a shared reader and boundary-case tests. Recommendation and reinforcement-learning experiments are another way I investigate decisions under limited information.',
       'At the Institute of Automation, Chinese Academy of Sciences, I work on LLM agent safety and AI-assisted peer review. My work includes configurable benchmark tooling, dataset verification across 14 public datasets, and a proposed approach to identifying reviewer expertise gaps and generating targeted learning materials.',
       'At TTC, I build Feishu-based HR agents for document stamping, scoped HR/finance queries, and onboarding orchestration. I also contribute to open-source projects including LightRAG, n8n, and TensorTrade; a LightRAG refactor added 973 test lines while removing 290 lines of duplicated logic.',
     ],
-    quote: {
-      text: 'You are a "high-exploration, high-pragmatism, low-gambling, strong career-capital" technical builder: you love solving problems and making things, and you naturally turn experience into tools, methodology and transferable assets. You are not attached to fame, and you do not treat entrepreneurship as an ultimate goal — you would rather build career optionality through high-quality platforms and technical ability. Your greatest strengths are learning speed, empirical thinking, engineering execution and risk control; your biggest risk is exploring too broadly without converging.',
-      note: 'You do not lack the ability to choose more lives. What you still need to prove is whether you can give up 90% of the possibilities and go deep on the remaining 10%.',
-      source: '— from a deep interview',
-    },
   },
 
   timeline: [
@@ -223,7 +225,7 @@ export const en: Content = {
       detail: [
         'Built a single-seal document stamping agent inside the Feishu ecosystem: a colleague raises a request in Feishu, the agent parses document type / employee ID / seal, Feishu HR pulls the data, the service renders the PDF locally and Fadada applies the authorized auto-seal, then the sealed file and a ledger entry land back in a Feishu Bitable — the loop closes entirely within Feishu. "Preview-confirm + SHA-256 hash locking" and idempotent de-duplication turn irreversible stamping into an auditable act.',
         'Built an HR/finance query bot as a Feishu self-built app: it resolves the roster by name or employee ID and answers salary, bonus, annual-cost and team-summary queries; permissions are enforced in code as "role + scope" (HR > team lead > OP lead > BP > employee), so an employee sees only their own record; added LLM intent parsing with chain-of-thought, conversation memory with coreference resolution, a safe expression calculator, and full audit logging.',
-        'Built the NestJS orchestration backend for the automated onboarding pipeline (Feishu approval → recruiting → HR → contract → health-check), delivering the M1 skeleton with Feishu auth, webhook decryption and verification, and approval-field parsing, plus stubbed adapters for the remaining platforms.',
+        'Completed the M1 NestJS backend: Feishu authentication, approval-webhook verification and decryption, and field parsing. Recruiting, HR, contract and health-check integrations remain adapter interfaces, rather than a fully automated onboarding flow.',
       ],
       keywords: ['Feishu Open Platform', 'LLM Agent', 'E-signature', 'Role/Scope Permissions', 'NestJS Orchestration', 'Idempotency & Audit'],
     },
@@ -251,6 +253,134 @@ export const en: Content = {
 
   featuredProjects: [
     {
+      id: 'stamp-agent',
+      title: 'Feishu Document Stamping Assistant',
+      org: 'TTC · HR Agent Engineering',
+      period: '2026.09 — Present',
+      lede: 'How do we ensure the document a colleague previews is the one that receives the seal? This agent connects Feishu requests, personnel data, PDF generation and Fadada stamping, with confirmation and audit records around the irreversible action.',
+      contributions: [
+        {
+          label: 'Preview & confirm',
+          text: 'Generate the document for preview and require confirmation before stamping. Use a SHA-256 lock to check that the file being stamped matches the confirmed file.'
+        },
+        {
+          label: 'Repeat requests',
+          text: 'Apply idempotency and duplicate-request checks around the stamping action, so retries do not simply repeat the write operation.'
+        },
+        {
+          label: 'Audit trail',
+          text: 'Return the sealed document to Feishu and record the operation in Bitable. Retain failed-operation records and a manual-review path.'
+        }
+      ],
+      stack: [
+        'Feishu Open Platform',
+        'LLM Tool Calling',
+        'Fadada',
+        'SHA-256',
+        'Idempotency & Audit'
+      ],
+      outcome: 'The model interprets requests; code enforces file identity, confirmation and duplicate-request checks.',
+      diagram: null,
+      evidence: {
+        caption: 'Confirmation and execution checkpoints',
+        columns: [
+          'Stage',
+          'Required evidence'
+        ],
+        rows: [
+          [
+            'Before stamping',
+            'Document preview + explicit confirmation'
+          ],
+          [
+            'At execution',
+            'Confirmed file checked with SHA-256'
+          ],
+          [
+            'After execution',
+            'Sealed file + operation ledger / failure record'
+          ]
+        ]
+      }
+    },
+    {
+      id: 'lightrag-stream',
+      title: 'Fixing LightRAG’s Stream Errors Reported as Authentication Failures',
+      org: 'LightRAG · Merged PR #3269',
+      period: '2026.06',
+      lede: 'On the token-refresh retry path, stream-read errors were being classified as authentication failures. I separated stream handling from authentication handling and consolidated duplicated NDJSON readers.',
+      contributions: [
+        {
+          label: 'Error boundary',
+          text: 'Move retry-stream reading outside the authentication error handler and classify stream failures centrally, preserving the distinction between authentication and response-reading errors.'
+        },
+        {
+          label: 'Boundary tests',
+          text: 'Cover multibyte characters split across chunks, truncated JSON, forwarded errors and HTTP status codes with TypeScript and Python tests.'
+        },
+        {
+          label: 'Shared mechanism',
+          text: 'Extract a shared frontend reader and a backend stream-generator factory. The refactor added 973 test lines and removed 290 lines of duplicated logic.'
+        }
+      ],
+      stack: [
+        'TypeScript',
+        'Python',
+        'NDJSON',
+        'Streaming',
+        'Regression Tests'
+      ],
+      outcome: 'TypeScript, ESLint and Pytest checks passed before the PR was merged.',
+      link: 'https://github.com/HKUDS/LightRAG/pull/3269',
+      diagram: null,
+      evidence: {
+        caption: 'What changes when a stream fails after token refresh',
+        columns: [
+          'Before',
+          'After'
+        ],
+        rows: [
+          [
+            'Stream-read failure reported as authentication failure',
+            'Stream errors classified outside the authentication handler'
+          ],
+          [
+            'Three duplicated frontend parsing loops',
+            'Shared NDJSON reader with boundary tests'
+          ]
+        ]
+      }
+    },
+    {
+      id: 'cat',
+      title: 'Cat Language: AI Decision Control & Language System',
+      org: 'Tencent Game Creation Competition',
+      period: '2026.04 — Present',
+      lede:
+        'A simulation-management game built around "understanding cat language". I own the cats\' decision control and language generation — the hard part is not making it move, but making it feel like the same cat across hundreds of hours.',
+      contributions: [
+        {
+          label: 'Policy layer',
+          text: 'A Transformer encoder with FiLM personality modulation takes a 422-dim state space and outputs 15 macro-intents, trained with BC pretraining and PPO reinforcement learning.',
+        },
+        {
+          label: 'Behavior-tree layer',
+          text: 'A self-built lightweight behavior-tree engine (Selector / Sequence / Parallel / Decorator) translates intent into safe atomic action sequences, with execution rules enforced by the behavior tree.',
+        },
+        {
+          label: 'Text layer',
+          text: 'A locally deployed DeepSeek-R1-Distill-Qwen-1.5B (Q4_0 quantized, ~1GB) generates 20–30 character emotional inner monologue on demand, with built-in cache and template fallback.',
+        },
+        {
+          label: 'Consistency & memory',
+          text: 'A personality filter (intent bias / behavior-parameter weighting / text keyword blocking) coupled with a two-tier memory system (20 working memory + 500 long-term memory + vector semantic retrieval) coordinates personality constraints and memory across the three layers.',
+        },
+      ],
+      stack: ['PyTorch', 'PPO', 'Behavior Tree', 'DeepSeek-R1-Distill', 'Quantized Inference'],
+      link: 'https://github.com/returnSGD/TGA2026/tree/main/cat_control',
+      diagram: 'cat',
+    },
+    {
       id: 'unified-rec',
       title: 'Unified Recommender System',
       org: 'Tencent Advertising Algorithm Competition × KDD Cup',
@@ -268,12 +398,12 @@ export const en: Content = {
         },
         {
           label: 'Pyramid stacking',
-          text: 'Layer-by-layer pruning combined with KV-cache reuse lowers self-attention complexity from O(L²) to O(L).',
+          text: 'Layer pruning reduces the number of tokens processed by later layers; KV-cache reuse avoids repeated key/value computation. Dense attention at the first full-sequence layer remains quadratic.',
         },
       ],
       stack: ['PyTorch', 'Transformer', 'KV Cache', 'OneTrans / MixFormer'],
       outcome:
-        'Validated the architecture on million-scale interaction data, offering a viable end-to-end solution for large-scale industrial recommendation.',
+        'Tested on million-scale interaction data. The architecture combines token pruning and cache reuse; the page does not report a quantified speedup or an overall linear-complexity result.',
       diagram: 'unified',
     },
     {
@@ -282,7 +412,7 @@ export const en: Content = {
       org: 'Independent research · P5 + Reinforcement Learning + Memory architecture',
       period: '2025.05 — Present',
       lede:
-        'After reproducing the P5 generative recommendation framework, I found Beam Search is both slow and prone to policy collapse. So I handed candidate retrieval to a policy network learned in a partially observable environment, and paired it with a long/short-term memory system.',
+        'Reproduced P5, then explored a policy network with long/short-term memory as an alternative candidate-retrieval path. The experiments examine retrieval cost and policy collapse rather than treating either issue as resolved.',
       contributions: [
         {
           label: 'Baseline reproduction',
@@ -294,7 +424,7 @@ export const en: Content = {
         },
         {
           label: 'Lightweight embedding',
-          text: 'Proposed a co-occurrence-matrix-based lightweight item embedding: about 1 second on CPU to build a 128-dim dense vector with no GPU training, directly solving policy collapse.',
+          text: 'Proposed a co-occurrence-matrix-based lightweight item embedding: about 1 second on CPU to build a 128-dim dense vector with no GPU training, to investigate policy collapse without GPU embedding training.',
         },
         {
           label: 'Experiment design',
@@ -302,38 +432,10 @@ export const en: Content = {
         },
       ],
       stack: ['T5', 'PyTorch', 'POMDP / RL', 'FAISS', 'Amazon Beauty'],
-      outcome: 'The RL + Memory system reached 2.4% HR@10 — about 14× the 0.17% random baseline.',
+      outcome: 'HR@10 is 2.4% for RL + Memory and 0.17% for the random baseline. P5 and per-variant ablation scores are not reported here, so this comparison does not establish an improvement over P5 or isolate each component’s contribution.',
       link: 'https://github.com/returnSGD/LLMRec_recommendation',
+      evidence: {"caption": "Reported HR@10", "columns": ["Method", "HR@10"], "rows": [["RL + Memory", "2.4%"], ["Random", "0.17%"]]},
       diagram: 'p5rl',
-    },
-    {
-      id: 'cat',
-      title: 'Cat Language: AI Decision Control & Language System',
-      org: 'Tencent Game Creation Competition',
-      period: '2026.04 — Present',
-      lede:
-        'A simulation-management game built around "understanding cat language". I own the cats\' decision control and language generation — the hard part is not making it move, but making it feel like the same cat across hundreds of hours.',
-      contributions: [
-        {
-          label: 'Policy layer',
-          text: 'A Transformer encoder with FiLM personality modulation takes a 422-dim state space and outputs 15 macro-intents, trained with BC pretraining and PPO reinforcement learning.',
-        },
-        {
-          label: 'Behavior-tree layer',
-          text: 'A self-built lightweight behavior-tree engine (Selector / Sequence / Parallel / Decorator) translates intent into safe atomic action sequences, guaranteeing controllability.',
-        },
-        {
-          label: 'Text layer',
-          text: 'A locally deployed DeepSeek-R1-Distill-Qwen-1.5B (Q4_0 quantized, ~1GB) generates 20–30 character emotional inner monologue on demand, with built-in cache and template fallback.',
-        },
-        {
-          label: 'Consistency & memory',
-          text: 'A personality filter (intent bias / behavior-parameter weighting / text keyword blocking) coupled with a two-tier memory system (20 working memory + 500 long-term memory + vector semantic retrieval) guarantees end-to-end personality consistency and long-term emotional evolution.',
-        },
-      ],
-      stack: ['PyTorch', 'PPO', 'Behavior Tree', 'DeepSeek-R1-Distill', 'Quantized Inference'],
-      link: 'https://github.com/returnSGD/TGA2026/tree/main/cat_control',
-      diagram: 'cat',
     },
   ],
 
@@ -466,26 +568,6 @@ export const en: Content = {
 
   contributions: [
     {
-      project: 'LightRAG',
-      stars: '36.6K',
-      status: 'Merged',
-      merged: true,
-      period: '2026.06',
-      summary:
-        'The WebUI front and back ends scattered three nearly identical NDJSON streaming parsers, and the token-refresh retry path misreported stream-read errors as authentication failures, misleading users.',
-      points: [
-        'Unified the frontend NDJSON stream reader, eliminating three duplicated reader.read() + buffer-split + JSON.parse loops; added a centralized error classifier for consistent user messages; extracted a stream-generator factory in the backend.',
-        'Added 973 lines of tests (515 TypeScript frontend + 458 Python backend) covering normal parsing, error forwarding, multi-byte chunk splitting, truncated JSON and HTTP error codes.',
-        'Removed 290 lines of redundant code, merged to main after passing TypeScript, ESLint and Pytest in full.',
-      ],
-      stats: [
-        { value: '+973', label: 'test lines added' },
-        { value: '−290', label: 'redundant lines removed' },
-        { value: 'Zero', label: 'regressions' },
-      ],
-      links: [{ label: 'PR #3269', href: 'https://github.com/HKUDS/LightRAG/pull/3269' }],
-    },
-    {
       project: 'TensorTrade',
       stars: '6.3K',
       status: 'Submitted',
@@ -496,7 +578,7 @@ export const en: Content = {
       points: [
         'Added SHORT / COVER to the TradeSide enum; added a borrowing parameter to Wallet to allow negative balances, naturally expressing short positions; removed the negative-value restriction on Quantity; completed the full short-cover lifecycle execution functions.',
         'Extended BSH with an allow_short parameter to Discrete(3); SimpleOrders and ManagedRiskOrders now support custom trade-direction lists.',
-        'Added 23 targeted tests covering the full short-cover lifecycle and risk-control exit direction; all 120 existing OMS unit tests pass with zero regressions; 14 files changed, net +1,161 lines.',
+        'Added 23 targeted tests for the short-cover lifecycle and risk-control exit direction; all 120 existing OMS unit tests passed. The change spans 14 files, net +1,161 lines.',
       ],
       stats: [
         { value: '+1,161', label: 'net lines / 14 files' },
@@ -577,7 +659,7 @@ export const en: Content = {
   ],
 
   stack: [
-    { label: 'LANGUAGES', title: 'Programming Languages', items: ['Python', 'TypeScript', 'Node.js', 'C / C++', 'SQL'] },
+    { label: 'LANGUAGES', title: 'Programming Languages', items: ['Python', 'TypeScript', 'C / C++', 'SQL'] },
     {
       label: 'MACHINE LEARNING',
       title: 'Machine Learning / Deep Learning',
@@ -596,19 +678,19 @@ export const en: Content = {
     {
       label: 'SYSTEMS',
       title: 'Engineering Tools',
-      items: ['Git / GitHub', 'FastAPI', 'Electron + React', 'NestJS', 'Linux', 'Docker'],
+      items: ['Node.js', 'Git / GitHub', 'FastAPI', 'Electron + React', 'NestJS', 'Linux', 'Docker'],
     },
     {
       label: 'COLLABORATION',
       title: 'Open-source Collaboration',
-      items: ['PR Review', 'Issue Triage', 'Testing & Documentation', 'Zero-regression Delivery'],
+      items: ['PR Review', 'Issue Triage', 'Testing & Documentation', 'Regression Checks'],
     },
   ],
 
   navItems: [
+    { id: 'projects', label: 'Projects' },
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
     { id: 'open-source', label: 'Open Source' },
     { id: 'research', label: 'Research' },
     { id: 'contact', label: 'Contact' },
@@ -620,7 +702,7 @@ export const en: Content = {
     menu: 'Menu',
     close: 'Close',
     heroSub:
-      'Currently a remote research intern at the Institute of Automation, Chinese Academy of Sciences, working on LLM agent research and safety; and an HR intern at TTC building Feishu-native efficiency agent tools.',
+      'At TTC, I build Feishu tools that let HR preview and confirm documents before stamping, and query personnel data within their permissions. I also work on agent evaluation at CASIA and contributed a streaming-response error-handling fix to LightRAG.',
     contactHeading: ['Let\'s build', 'something interesting.'],
     contactIntro:
       'I would love to do what I love with like-minded people — whether research collaboration or shipping real products.',
@@ -628,17 +710,19 @@ export const en: Content = {
     copy: 'Copy',
     copied: 'Copied',
     openSourceIntro:
-      'More than writing more code, I care about deleting the redundant part. Every entry below links to the original PR for verification.',
+      'Beyond the LightRAG case above, these contributions cover trading, recruiting and regression fixes. Each links to its original PR.',
     starAsOf: 'Star counts as of {date}.',
     researchIntro:
       'Rather than listing skills, let me be concrete: what I\'m building, what I\'m studying, and the question I actually care about.',
     researchRows: { build: 'Building', study: 'Studying', care: 'Care about' },
     swipeHint: 'Scroll to view',
     resumeLink: 'View my résumé',
+    projectLink: 'Explore selected work',
+    visitorUnavailable: 'Visit count unavailable',
     headings: {
       about: 'About',
       experience: 'Experience',
-      projects: 'Projects',
+      projects: 'Selected Work',
       openSource: 'Open Source',
       research: 'Research Interests',
       stack: 'Stack',
@@ -709,9 +793,9 @@ export const en: Content = {
 export const zh: Content = {
   profile: {
     name: '许政',
-    nameLatin: 'Xu Zheng',
-    focus: ['LLM Agent', '推荐系统', '强化学习'],
-    thesis: '我关心如何把技术变成有用的、可带走的东西。',
+    nameLatin: 'Zheng Xu',
+    focus: ['AI 应用研发', 'LLM Agent', '工程可靠性'],
+    thesis: 'AI 应用开发者，关注 Agent 在真实业务中的可靠性。',
     github: 'https://github.com/returnSGD',
     githubHandle: 'returnSGD',
   },
@@ -719,15 +803,10 @@ export const zh: Content = {
   about: {
     meta: ['济南大学 · 数据科学与大数据技术', '中国科学院自动化研究所 · 在研', '北京才多对信息技术有限公司（TTC）· HR Agent 实习'],
     paragraphs: [
-      '我在济南大学学习数据科学与大数据技术，关注一个贯穿项目的问题：当观测不完整、反馈延迟或算力有限时，系统如何可靠决策？我通过推荐系统、强化学习和 LLM Agent 探索这一问题，并尝试将经验沉淀为可复用的工具与方法。',
+      '我在济南大学学习数据科学与大数据技术，希望把每次工程实践沉淀为可复用的工具和方法。例如，一次流式响应修复，最终整理成了共享读取器和覆盖边界情况的测试。推荐与强化学习实验，则是我探索有限信息下决策问题的另一条路径。',
       '在中国科学院自动化研究所，我参与 LLM Agent 安全与 AI 辅助学术评审研究，负责可配置的基准测评工具、14 个公开数据集的核验，并提出识别评审人专业缺口、生成针对性学习材料的研究方向。',
       '在 TTC，我开发飞书 HR Agent，覆盖文件盖章、人事/财务分权查询与入职流程编排。我也参与 LightRAG、n8n、TensorTrade 等开源项目；在 LightRAG 重构中新增 973 行测试，并删除 290 行重复逻辑。',
     ],
-    quote: {
-      text: '你是一个「高探索、高实用主义、低赌博、强职业资本意识」的技术型建设者：喜欢解决问题、创造东西，天然倾向于把经验沉淀成工具、方法论与可迁移资产；不迷恋名望、不把创业当终极目标，更希望靠高质量平台与技术能力建立自己的职业选择权。你最大的优势是学习速度、实证思维、工程执行力与风险控制，最大的风险是探索过强而收敛不足。',
-      note: '你不缺「选择更多人生」的能力，真正需要证明的是——能否主动放弃 90% 的可能性，然后把剩下的 10% 做深。',
-      source: '—— 来自一次深度访谈',
-    },
   },
 
   timeline: [
@@ -739,7 +818,7 @@ export const zh: Content = {
       detail: [
         '在飞书生态搭建单章文件自动化盖章 Agent：同事在飞书发起 → AI 解析文件类型/工号/印章 → 飞书人事取数 → 自建渲染 PDF → 法大大授权自动签落章 → 盖章件回传、用印台账写入飞书多维表格，全链路在飞书内闭环；以「预览确认 + SHA-256 哈希锁定」与防重幂等，把不可逆的盖章变成可审计动作。',
         '搭建飞书自建应用的人事/财务查询机器人：按姓名/工号查花名册，并支持薪酬、年终奖、全年成本与团队汇总查询；权限在代码层用「角色 + 范围」硬编码（HR > 团队负责人 > BP > 员工），员工只能查本人；接入 LLM 意图解析 + 思维链、会话记忆与指代消歧、安全表达式计算器，全程审计留痕。',
-        '用 NestJS 搭建「飞书审批 → 招聘 → 人事 → 合同 → 体检」全自动入职流水线编排后端，完成 M1 骨架与飞书链路（鉴权、Webhook 事件解密验签、审批字段解析），并为其余平台预留适配器接口。',
+        '已完成入职编排后端的 M1 阶段：使用 NestJS 实现飞书鉴权、审批事件验签与解密、字段解析；为招聘、人事、合同和体检平台预留适配接口，其余平台尚未形成完整自动化链路。',
       ],
       keywords: ['飞书开放平台', 'LLM Agent', '电子签章', '角色/范围权限', 'NestJS 编排', '幂等与审计'],
     },
@@ -767,6 +846,134 @@ export const zh: Content = {
 
   featuredProjects: [
     {
+      id: 'stamp-agent',
+      title: '飞书智能落章助手',
+      org: 'TTC · HR Agent 工程实践',
+      period: '2026.09 — 至今',
+      lede: '怎样确保同事预览的文件，就是最终盖章的那一份？这个 Agent 串联飞书申请、人事取数、PDF 生成和法大大签章，在不可逆的落章动作前后设置确认与审计节点。',
+      contributions: [
+        {
+          label: '预览与确认',
+          text: '先生成文件供同事预览，明确确认后再落章；以 SHA-256 哈希锁定，核对执行时的文件与已确认文件是否一致。'
+        },
+        {
+          label: '重复请求处理',
+          text: '在写操作周围设置防重检查与幂等约束，避免重试直接重复落章。'
+        },
+        {
+          label: '结果与失败台账',
+          text: '将盖章件回传飞书，并写入多维表格用印台账；失败保留记录与人工复核入口。'
+        }
+      ],
+      stack: [
+        '飞书开放平台',
+        'LLM 工具调用',
+        '法大大',
+        'SHA-256',
+        '幂等与审计'
+      ],
+      outcome: '模型负责理解申请，代码负责文件一致性、确认条件和防重约束。',
+      diagram: null,
+      evidence: {
+        caption: '确认与执行的检查节点',
+        columns: [
+          '阶段',
+          '留下的依据'
+        ],
+        rows: [
+          [
+            '落章前',
+            '文件预览 + 明确确认'
+          ],
+          [
+            '执行时',
+            'SHA-256 校验已确认文件'
+          ],
+          [
+            '执行后',
+            '盖章件 + 用印台账 / 失败记录'
+          ]
+        ]
+      }
+    },
+    {
+      id: 'lightrag-stream',
+      title: '修复 LightRAG 将流读取错误误报为认证失败的问题',
+      org: 'LightRAG · PR #3269 已合并',
+      period: '2026.06',
+      lede: 'Token 刷新重试路径把流读取错误归入认证失败。我将流处理与认证处理的错误边界分开，并统一重复的 NDJSON 读取逻辑。',
+      contributions: [
+        {
+          label: '错误边界',
+          text: '将重试后的流读取移出认证错误处理块，集中分类流异常，让认证问题与响应读取问题分别呈现。'
+        },
+        {
+          label: '边界测试',
+          text: '用 TypeScript 和 Python 测试覆盖多字节字符跨块拆分、截断 JSON、错误转发与 HTTP 状态码。'
+        },
+        {
+          label: '共享机制',
+          text: '前端提取共享 NDJSON 读取器，后端提取流生成器工厂；新增 973 行测试，删除 290 行重复逻辑。'
+        }
+      ],
+      stack: [
+        'TypeScript',
+        'Python',
+        'NDJSON',
+        '流式响应',
+        '回归测试'
+      ],
+      outcome: '合并前已通过 TypeScript、ESLint 和 Pytest 检查。',
+      link: 'https://github.com/HKUDS/LightRAG/pull/3269',
+      diagram: null,
+      evidence: {
+        caption: 'Token 刷新后流读取失败的处理变化',
+        columns: [
+          '修复前',
+          '修复后'
+        ],
+        rows: [
+          [
+            '流读取失败被误报为认证失败',
+            '将流异常与认证异常分开分类'
+          ],
+          [
+            '前端存在三处重复解析循环',
+            '统一为共享 NDJSON 读取器，并补齐边界测试'
+          ]
+        ]
+      }
+    },
+    {
+      id: 'cat',
+      title: '《猫语心声》AI 决策控制与语言系统',
+      org: '腾讯游戏创作大赛',
+      period: '2026.04 — 至今',
+      lede:
+        '一款以「听懂猫语」为核心设定的模拟经营游戏。我负责猫咪的决策控制与语言生成——难点不在于让它动起来，而在于让它在几百个小时里始终像同一只猫。',
+      contributions: [
+        {
+          label: '策略层',
+          text: 'Transformer Encoder 结合 FiLM 性格调制，接收 422 维状态空间输出 15 种宏观意图，经 BC 预训练与 PPO 强化学习训练。',
+        },
+        {
+          label: '行为树层',
+          text: '自研轻量行为树引擎（Selector / Sequence / Parallel / Decorator），把意图翻译为原子动作序列，通过行为树约束执行顺序与条件。',
+        },
+        {
+          label: '文本层',
+          text: '本地部署 DeepSeek-R1-Distill-Qwen-1.5B（Q4_0 量化，约 1GB），按需生成 20–30 字的情感化内心独白，内置缓存与模板库降级机制。',
+        },
+        {
+          label: '一致性与记忆',
+          text: '性格过滤器（意图偏置 / 行为参数加权 / 文本关键词禁止）与双层记忆系统（工作记忆 20 条 + 长期记忆 500 条 + 向量语义检索）耦合，协调三层的性格约束与记忆调用。',
+        },
+      ],
+      stack: ['PyTorch', 'PPO', 'Behavior Tree', 'DeepSeek-R1-Distill', '量化推理'],
+      link: 'https://github.com/returnSGD/TGA2026/tree/main/cat_control',
+      diagram: 'cat',
+    },
+    {
       id: 'unified-rec',
       title: '统一化推荐系统',
       org: '腾讯广告算法大赛 × KDD Cup',
@@ -784,11 +991,11 @@ export const zh: Content = {
         },
         {
           label: '金字塔堆叠',
-          text: '逐层剪枝配合 KV 缓存复用，将自注意力的计算复杂度从 O(L²) 降至 O(L)。',
+          text: '逐层剪枝减少后续层参与注意力计算的 Token 数，KV 缓存复用减少重复的键值计算。首层全序列稠密注意力仍为平方级，不能据此宣称整体复杂度为线性。',
         },
       ],
       stack: ['PyTorch', 'Transformer', 'KV Cache', 'OneTrans / MixFormer'],
-      outcome: '在百万级交互数据上验证了架构有效性，为大规模工业推荐提供了可行的端到端方案。',
+      outcome: '已在百万级交互数据上完成架构实验。剪枝与缓存分别减少后续层 Token 计算和重复键值计算；目前未展示量化加速结果或整体线性复杂度证明。',
       diagram: 'unified',
     },
     {
@@ -797,7 +1004,7 @@ export const zh: Content = {
       org: '独立科研 · P5 + 强化学习 + 记忆架构',
       period: '2025.05 — 至今',
       lede:
-        '复现 P5 生成式推荐框架后，发现 Beam Search 既慢又容易策略崩塌。于是把候选检索交给一个在部分可观测环境下学习的策略网络，并给它配了一套长短期记忆。',
+        '复现 P5 后，探索以策略网络和长短期记忆替代候选检索路径，围绕检索开销与策略崩塌设计对比实验，尚不将这两类问题视为已解决。',
       contributions: [
         {
           label: '基线复现',
@@ -809,7 +1016,7 @@ export const zh: Content = {
         },
         {
           label: '轻量嵌入',
-          text: '提出基于共现矩阵的轻量 Item Embedding：CPU 上约 1 秒即可构建 128 维稠密向量，无需 GPU 训练，直接解决了策略崩塌。',
+          text: '提出基于共现矩阵的轻量 Item Embedding：CPU 上约 1 秒即可构建 128 维稠密向量，无需 GPU 训练，用于排查策略崩塌，避免额外的 GPU 嵌入训练。',
         },
         {
           label: '实验设计',
@@ -817,38 +1024,10 @@ export const zh: Content = {
         },
       ],
       stack: ['T5', 'PyTorch', 'POMDP / RL', 'FAISS', 'Amazon Beauty'],
-      outcome: 'RL + Memory 系统 HR@10 达到 2.4%，约为随机基线 0.17% 的 14 倍。',
+      outcome: 'RL + Memory 的 HR@10 为 2.4%，随机基线为 0.17%。当前未展示 P5 与各消融变体的分项数值，不能由此判断相对 P5 的提升或各组件贡献。',
       link: 'https://github.com/returnSGD/LLMRec_recommendation',
+      evidence: {"caption": "当前展示的 HR@10", "columns": ["方法", "HR@10"], "rows": [["RL + Memory", "2.4%"], ["随机基线", "0.17%"]]},
       diagram: 'p5rl',
-    },
-    {
-      id: 'cat',
-      title: '《猫语心声》AI 决策控制与语言系统',
-      org: '腾讯游戏创作大赛',
-      period: '2026.04 — 至今',
-      lede:
-        '一款以「听懂猫语」为核心设定的模拟经营游戏。我负责猫咪的决策控制与语言生成——难点不在于让它动起来，而在于让它在几百个小时里始终像同一只猫。',
-      contributions: [
-        {
-          label: '策略层',
-          text: 'Transformer Encoder 结合 FiLM 性格调制，接收 422 维状态空间输出 15 种宏观意图，经 BC 预训练与 PPO 强化学习训练。',
-        },
-        {
-          label: '行为树层',
-          text: '自研轻量行为树引擎（Selector / Sequence / Parallel / Decorator），把意图翻译为安全的原子动作序列，保证可控性。',
-        },
-        {
-          label: '文本层',
-          text: '本地部署 DeepSeek-R1-Distill-Qwen-1.5B（Q4_0 量化，约 1GB），按需生成 20–30 字的情感化内心独白，内置缓存与模板库降级机制。',
-        },
-        {
-          label: '一致性与记忆',
-          text: '性格过滤器（意图偏置 / 行为参数加权 / 文本关键词禁止）与双层记忆系统（工作记忆 20 条 + 长期记忆 500 条 + 向量语义检索）耦合，保证全链路性格一致与长线情感演化。',
-        },
-      ],
-      stack: ['PyTorch', 'PPO', 'Behavior Tree', 'DeepSeek-R1-Distill', '量化推理'],
-      link: 'https://github.com/returnSGD/TGA2026/tree/main/cat_control',
-      diagram: 'cat',
     },
   ],
 
@@ -979,26 +1158,6 @@ export const zh: Content = {
 
   contributions: [
     {
-      project: 'LightRAG',
-      stars: '36.6K',
-      status: '已合并',
-      merged: true,
-      period: '2026.06',
-      summary:
-        'WebUI 前后端散落着三处几乎相同的 NDJSON 流式解析逻辑，且 Token 刷新重试路径会把流读取错误误判为认证失败、误导用户。',
-      points: [
-        '前端统一 NDJSON 流读取器，消除三处重复的 reader.read() + buffer 分割 + JSON.parse 循环；新增集中式错误分类器统一用户提示；后端提取流生成器工厂函数。',
-        '新增 973 行测试（前端 TypeScript 515 行 + 后端 Python 458 行），覆盖正常解析、错误转发、多字节跨块分割、截断 JSON 与 HTTP 错误码等边界场景。',
-        '删除冗余代码 290 行，通过 TypeScript、ESLint、Pytest 全量检查后合并至主分支。',
-      ],
-      stats: [
-        { value: '+973', label: '新增测试行' },
-        { value: '−290', label: '删除冗余行' },
-        { value: '零', label: '回归' },
-      ],
-      links: [{ label: 'PR #3269', href: 'https://github.com/HKUDS/LightRAG/pull/3269' }],
-    },
-    {
       project: 'TensorTrade',
       stars: '6.3K',
       status: '已提交',
@@ -1009,7 +1168,7 @@ export const zh: Content = {
       points: [
         'TradeSide 枚举新增 SHORT / COVER；Wallet 新增 borrowing 参数允许负余额以自然表达空头持仓；Quantity 放开负值限制；补齐短仓—平仓完整生命周期执行函数。',
         'BSH 新增 allow_short 参数扩展为 Discrete(3)，SimpleOrders 与 ManagedRiskOrders 支持自定义交易方向列表。',
-        '新增 23 个专项测试覆盖完整做空—平仓生命周期及风控出场方向；原有 120 个 OMS 单测全部通过、零回归；改动 14 个文件，净增 1,161 行。',
+        '新增 23 个专项测试覆盖做空—平仓生命周期及风控出场方向；原有 120 个 OMS 单测通过。改动 14 个文件，净增 1,161 行。',
       ],
       stats: [
         { value: '+1,161', label: '净增行 / 14 文件' },
@@ -1086,7 +1245,7 @@ export const zh: Content = {
   ],
 
   stack: [
-    { label: 'LANGUAGES', title: '编程语言', items: ['Python', 'TypeScript', 'Node.js', 'C / C++', 'SQL'] },
+    { label: 'LANGUAGES', title: '编程语言', items: ['Python', 'TypeScript', 'C / C++', 'SQL'] },
     {
       label: 'MACHINE LEARNING',
       title: '机器学习 / 深度学习',
@@ -1105,19 +1264,19 @@ export const zh: Content = {
     {
       label: 'SYSTEMS',
       title: '工程工具',
-      items: ['Git / GitHub', 'FastAPI', 'Electron + React', 'NestJS', 'Linux', 'Docker'],
+      items: ['Node.js', 'Git / GitHub', 'FastAPI', 'Electron + React', 'NestJS', 'Linux', 'Docker'],
     },
     {
       label: 'COLLABORATION',
       title: '开源协作',
-      items: ['PR Review', 'Issue Triage', '测试与文档沉淀', '零回归交付'],
+      items: ['PR Review', 'Issue Triage', '测试与文档沉淀', '回归检查'],
     },
   ],
 
   navItems: [
+    { id: 'projects', label: 'Projects' },
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
     { id: 'open-source', label: 'Open Source' },
     { id: 'research', label: 'Research' },
     { id: 'contact', label: 'Contact' },
@@ -1128,23 +1287,25 @@ export const zh: Content = {
     navAriaLabel: '主导航',
     menu: '菜单',
     close: '关闭',
-    heroSub: '目前在中科院自动化研究所远程实习，做 LLM Agent 研发与安全；同时在 TTC 搭建飞书生态的 HR 提效 Agent 工具。',
+    heroSub: '我在 TTC 为 HR 同事开发飞书工具，让他们能在聊天里预览并确认待盖章文件，也能按权限查询人事数据。我也在中科院自动化所参与 Agent 评测，并为 LightRAG 修复过流式响应的错误处理问题。',
     contactHeading: ['一起做点', '有意思的东西。'],
     contactIntro:
       '非常希望与志同道合的人一起做喜欢的事——无论是科研合作还是工程落地',
     loading: '载入中…',
     copy: '复制',
     copied: '已复制',
-    openSourceIntro: '比起写出更多代码，我更在意删掉多余的那部分。下面每一条都可以点开原始 PR 核验。',
+    openSourceIntro: '除前面的 LightRAG 案例外，我还参与交易、招聘与回归问题修复。每项贡献都附有原始 PR。',
     starAsOf: 'Star 数据截至 {date}。',
     researchIntro: '与其罗列技能，不如说清楚：我在做什么、在读什么、以及真正在意哪个问题。',
     researchRows: { build: '在做', study: '在读', care: '在意' },
     swipeHint: '可横向滑动',
     resumeLink: '查看我的简历',
+    projectLink: '看代表项目',
+    visitorUnavailable: '访问统计暂不可用',
     headings: {
       about: '关于',
       experience: '经历',
-      projects: '项目',
+      projects: '代表作品',
       openSource: '开源贡献',
       research: '关注的方向',
       stack: '技术栈',

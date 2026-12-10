@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { email } from '../data/content'
 import { useI18n } from '../i18n'
 import { Reveal } from './Reveal'
+import { VisitorCount } from './VisitorCount'
 
 export function Contact() {
   const { t } = useI18n()
@@ -121,6 +122,7 @@ export function Contact() {
           <p>
             © {profile.name} · {profile.nameLatin}
           </p>
+          <VisitorCount />
         </div>
       </div>
     </footer>

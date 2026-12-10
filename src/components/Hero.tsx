@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { email } from '../data/content'
 import { useI18n } from '../i18n'
 import { SystemCanvas } from './SystemCanvas'
 
@@ -24,15 +23,15 @@ export function Hero() {
       id="top"
       className="mx-auto w-full max-w-[1180px] px-6 pt-28 pb-16 sm:px-10 md:pt-32 lg:px-16 lg:pt-36 lg:pb-24"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
         {/* ── Left: the words ── */}
-        <div className="order-1">
+        <div className="order-1 min-w-0">
           <motion.p
             initial="hidden"
             animate="shown"
             variants={rise}
             transition={{ duration: 0.5, ease: EASE }}
-            className="label-en"
+            className="label-en break-words"
           >
             Portfolio — {profile.nameLatin}
           </motion.p>
@@ -80,8 +79,11 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.44, ease: EASE }}
             className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3"
           >
+            <HeroLink href="#projects">{t.ui.projectLink}</HeroLink>
+            <span className="inspect-target">
+              <a href="/resume" className="inspect-control">{t.ui.resumeLink} <span aria-hidden="true">↗</span></a>
+            </span>
             <HeroLink href={profile.github}>GitHub</HeroLink>
-            <HeroLink href={`mailto:${email()}`}>Email</HeroLink>
           </motion.div>
         </div>
 
@@ -90,7 +92,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
-          className="order-2 -mx-2 sm:mx-0"
+          className="order-2 min-w-0 -mx-2 sm:mx-0"
         >
           <SystemCanvas className="h-[240px] w-full sm:h-[320px] lg:h-[460px]" />
         </motion.div>

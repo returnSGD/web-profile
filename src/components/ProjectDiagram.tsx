@@ -212,7 +212,6 @@ function Unified({ d }: { d: UnifiedDiagram }) {
       <Arrow x1={424} y1={CY} x2={456} y2={CY} accent />
       <Box x={458} y={CY - 21} w={110} h={42} label={d.e2e} sub={d.e2eSub} accent />
 
-      <Note x={586} y={CY - 4} text="O(L²) → O(L)" accent />
       <Note x={586} y={CY + 12} text={d.kv} />
 
       <Note x={0} y={188} text={d.mixedParam} />

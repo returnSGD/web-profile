@@ -61,6 +61,27 @@ function FeaturedCard({ project: p, index }: { project: Project; index: number }
             ))}
           </dl>
 
+          {p.evidence && (
+            <table className="mt-6 w-full table-fixed border-collapse text-left text-sm text-ink-2">
+              <caption className="mb-3 text-left font-medium text-ink">{p.evidence.caption}</caption>
+              <thead>
+                <tr>
+                  {p.evidence.columns.map((column) => (
+                    <th key={column} scope="col" className="border-b border-line p-3 font-medium text-ink">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {p.evidence.rows.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row" className="border-b border-line p-3 font-normal">{label}</th>
+                    <td className="border-b border-line p-3">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
           {p.outcome && (
             <p className="mt-6 border-l-2 border-accent/40 bg-accent-soft/45 py-3 pr-4 pl-4 text-[0.9375rem] text-ink">
               {p.outcome}

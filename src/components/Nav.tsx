@@ -10,30 +10,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState<string>('')
-  const [pageViews, setPageViews] = useState<number | null>(null)
-
-  useEffect(() => {
-    if (import.meta.env.DEV) return
-
-    const controller = new AbortController()
-    fetch('https://countapi.mileshilliard.com/api/v1/hit/returnsgd_pages_dev_homepage_views_6d7097e', {
-      signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error('Counter request failed')
-        return response.json() as Promise<{ value?: unknown }>
-      })
-      .then((data) => {
-        const value = Number(data.value)
-        if (Number.isFinite(value) && value >= 0) setPageViews(value)
-      })
-      .catch(() => {
-        // The counter is an enhancement; a failed request should not affect the page.
-      })
-
-    return () => controller.abort()
-  }, [])
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
@@ -79,7 +55,7 @@ export function Nav() {
   return (
     <>
       <a
-        href="#about"
+        href="#projects"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
       >
         {t.ui.skipToContent}
@@ -103,10 +79,8 @@ export function Nav() {
             >
               {profile.name}
             </a>
-            <span className="mt-0.5 text-[0.625rem] leading-none tracking-wide text-ink-3 sm:text-[0.6875rem]">
-              {lang === 'zh' ? '你是第 ' : 'You are visitor #'}
-              {pageViews === null ? '—' : new Intl.NumberFormat(lang === 'zh' ? 'zh-CN' : 'en-US').format(pageViews)}
-              {lang === 'zh' ? ' 个浏览者' : ''}
+            <span className="mt-0.5 text-[0.625rem] leading-none tracking-wide text-ink-2 sm:text-[0.6875rem]">
+              AI Application Developer
             </span>
           </div>
 
