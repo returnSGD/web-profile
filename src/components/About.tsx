@@ -4,7 +4,7 @@ import { Section } from './Section'
 
 export function About() {
   const { t } = useI18n()
-  const { about } = t
+  const { about, publication } = t
   return (
     <Section id="about" label="About" heading={t.ui.headings.about}>
       <Reveal>
@@ -15,6 +15,20 @@ export function About() {
             </li>
           ))}
         </ul>
+      </Reveal>
+
+      <Reveal>
+        <article className="mt-8 max-w-[46rem] border-l-2 border-accent/40 bg-accent-soft/45 p-5 sm:p-6">
+          <p className="text-xs tracking-wide text-accent">{publication.heading} · {publication.status}</p>
+          <h3 className="mt-3 text-lg font-medium leading-snug text-ink sm:text-xl">
+            <a href={publication.href} target="_blank" rel="noreferrer noopener" className="hover:text-accent hover:underline">
+              {publication.title} <span aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <p className="mt-2 text-xs text-ink-2">{publication.authors}</p>
+          <p className="mt-4 text-sm text-ink-2">{publication.summary}</p>
+          <p className="mt-2 text-sm font-medium text-ink">{publication.contribution}</p>
+        </article>
       </Reveal>
 
       <div className="mt-10 max-w-[46rem] space-y-7">
